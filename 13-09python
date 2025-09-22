@@ -1,0 +1,43 @@
+def find_max_min_sum(lst):
+    max_elem = lst[0]   # correct way
+    min_elem = lst[0]
+    total = 0
+
+    for i in lst:
+        total += i
+
+        if i > max_elem:
+            max_elem = i
+        if i < min_elem:
+            min_elem = i
+
+    return max_elem, min_elem, total
+
+
+# Example list
+list1 = [1, 2, 3, 4, 5, 9, -32, -45]
+
+max_val, min_val, total_sum = find_max_min_sum(list1)
+
+print("Maximum:", max_val)
+print("Minimum:", min_val)
+print("Sum:", total_sum)
+
+#max_elem=0
+list2 = [-32, -45, -91]
+max_elem = 0   # WRONG
+#Loop will never update max_elem (since all numbers are smaller than 0).
+#Output becomes 0, which is wrong (should be -32).
+
+#max_elem=list1[x]
+list1 = [1, 2, 3, 4, 5, 9, -32, -45]
+max_elem = list1[3]   # means start with 4
+#Still works correctly 
+#Because loop checks all elements anyway.
+
+#max_elem=83
+list1 = [1, 2, 3, 4, 5]
+max_elem = 91
+#Since no element is larger than 91, the loop never changes it.
+#Wrong output → result = 91 (but actually max should be 5).
+
